@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculadora de Emissões de CO2" />
+    <title>CO2 Emissions Calculator</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__container">
+        <h1 class="header__title">🍃 CO2 Emissions Calculator</h1>
+        <p class="header__subtitle">
+          Calcule a pegada de carbono da sua jornada e saiba o impacto ambiental
+          do seu deslocamento
+        </p>
+      </div>
+    </header>
+
+    <main class="main">
+      <form id="calculator-form" class="calculator">
+        <fieldset class="calculator__fieldset calculator__fieldset--location">
+          <legend class="calculator__legend">Localização</legend>
+
+          <div class="calculator__field">
+            <label for="origin" class="calculator__label">Origem:</label>
+            <input
+              type="text"
+              id="origin"
+              class="calculator__input"
+              placeholder="Selecione a cidade de origem"
+              list="cities-list"
+              required
+            />
+            <datalist id="cities-list"></datalist>
+          </div>
+
+          <div class="calculator__field">
+            <label for="destination" class="calculator__label">Destino:</label>
+            <input
+              type="text"
+              id="destination"
+              class="calculator__input"
+              placeholder="Selecione a cidade de destino"
+              list="cities-list"
+              required
+            />
+          </div>
+
+          <div class="calculator__field">
+            <label for="distance" class="calculator__label"
+              >Distância (km):</label
+            >
+            <input
+              type="number"
+              id="distance"
+              class="calculator__input"
+              readonly
+              placeholder="0"
+            />
+            <p class="calculator__helper">
+              A distancia será preenchida automaticamente
+            </p>
+          </div>
+
+          <div class="calculator__field calculator__field--checkbox">
+            <input
+              type="checkbox"
+              id="manual-distance"
+              class="calculator__checkbox"
+            />
+            <label for="manual-distance" class="calculator__label-checkbox"
+              >Inserir distância manualmente</label
+            >
+          </div>
+        </fieldset>
+
+        <fieldset class="calculator__fieldset calculator__fieldset--transport">
+          <legend class="calculator__legend">Modo de Transporte</legend>
+
+          <div class="calculator__transport-grid">
+            <div class="calculator__transport-option">
+              <input
+                type="radio"
+                id="transport-bicycle"
+                name="transport"
+                value="bicycle"
+                class="calculator__radio"
+              />
+              <label
+                for="transport-bicycle"
+                class="calculator__transport-label"
+              >
+                <span class="calculator__transport-icon">🚴</span>
+                <span class="calculator__transport-text">Bicicleta</span>
+              </label>
+            </div>
+
+            <div class="calculator__transport-option">
+              <input
+                type="radio"
+                id="transport-car"
+                name="transport"
+                value="car"
+                class="calculator__radio"
+                checked
+              />
+              <label for="transport-car" class="calculator__transport-label">
+                <span class="calculator__transport-icon">🚗</span>
+                <span class="calculator__transport-text">Carro</span>
+              </label>
+            </div>
+
+            <div class="calculator__transport-option">
+              <input
+                type="radio"
+                id="transport-bus"
+                name="transport"
+                value="bus"
+                class="calculator__radio"
+              />
+              <label for="transport-bus" class="calculator__transport-label">
+                <span class="calculator__transport-icon">🚌</span>
+                <span class="calculator__transport-text">Ônibus</span>
+              </label>
+            </div>
+
+            <div class="calculator__transport-option">
+              <input
+                type="radio"
+                id="transport-truck"
+                name="transport"
+                value="truck"
+                class="calculator__radio"
+              />
+              <label for="transport-truck" class="calculator__transport-label">
+                <span class="calculator__transport-icon">🚚</span>
+                <span class="calculator__transport-text">Caminhão</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="calculator__submit">
+          Calcular Emissão
+        </button>
+      </form>
+
+      <section id="results" class="results hidden">
+        <div id="results-content" class="results__content"></div>
+      </section>
+
+      <section id="comparison" class="comparison hidden">
+        <div id="comparison-content" class="comparison__content"></div>
+      </section>
+
+      <section id="carbon-credits" class="carbon-credits hidden">
+        <div id="carbon-credits-content" class="carbon-credits__content"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__credits">
+        Desenvolvido com ❤️ para a DIO | Projeto Github Copilot do Pablo
+      </p>
+    </footer>
+
+    <script src="js/routes-data.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
